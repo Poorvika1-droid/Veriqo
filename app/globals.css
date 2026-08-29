@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+/* ── Design tokens ──────────────────────────────────────────── */
+:root {
+  --ink:      #0b0c0a;
+  --ink-2:    #131410;
+  --ink-3:    #1a1c18;
+  --line:     rgba(236, 232, 214, 0.10);
+  --line-2:   rgba(236, 232, 214, 0.06);
+  --paper:    #ece8d6;
+  --paper-2:  #d9d4be;
+  --mute:     #8a8370;
+  --mute-2:   #6a6455;
+  --lime:     #cff060;
+  --lime-2:   #a8cc40;
+  --rust:     #d46040;
+  --rust-2:   #b04e30;
+  --ok:       #72d094;
+  --ok-2:     #4fac70;
+  --amber:    #e8b840;
+  --amber-2:  #c49820;
+  --blue:     #5090e0;
+
+  /* Score bands */
+  --score-high:   var(--ok);
+  --score-mid:    var(--amber);
+  --score-low:    var(--rust);
+
+  /* Radii */
+  --r-sm: 3px;
+  --r-md: 6px;
+  --r-lg: 12px;
+}
+
+/* ── Base reset ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+body {
+  min-height: 100vh;
+  background-image:
+    linear-gradient(to right,  rgba(236,232,214,0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236,232,214,0.028) 1px, transparent 1px),
+    radial-gradient(1400px 600px at 75% -5%, rgba(207,240,96,0.06), transparent 55%),
+    radial-gradient(800px 400px at 10% 90%, rgba(80,144,224,0.04), transparent 60%);
+  background-size: 52px 52px, 52px 52px, auto, auto;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* ── Typography helpers ─────────────────────────────────────── */
+/* Using system font stack so the build works without Google Fonts access.
+   When deploying with internet access, replace with next/font/google imports
+   for Fraunces (serif), Outfit (sans), IBM Plex Mono (mono).              */
+.serif {
+  font-family:
+    "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+.mono {
+  font-family:
+    "Cascadia Code", "Fira Code", "SF Mono", "Consolas",
+    ui-monospace, "DejaVu Sans Mono", monospace;
+}
+.sans {
+  font-family:
+    "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ── Surface primitives ─────────────────────────────────────── */
+.hairline {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(2px);
+}
+
+.card-hover {
+  transition: border-color 200ms, background 200ms;
+}
+.card-hover:hover {
+  border-color: rgba(236,232,214,0.22);
+  background: rgba(255,255,255,0.04);
+}
+
+.glass {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+}
+
+/* ── Label / pill primitives ────────────────────────────────── */
+.label {
+  display: inline-block;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.pill-pass   { color: var(--ok);    border-color: rgba(114,208,148,0.28); background: rgba(114,208,148,0.08); }
+.pill-fail   { color: var(--rust);  border-color: rgba(212,96,64,0.28);   background: rgba(212,96,64,0.08);  }
+.pill-warn   { color: var(--amber); border-color: rgba(232,184,64,0.28);  background: rgba(232,184,64,0.08); }
+.pill-pending{ color: var(--mute);  border-color: var(--line);             background: transparent; }
+.pill-running{ color: var(--lime);  border-color: rgba(207,240,96,0.28);  background: rgba(207,240,96,0.06); }
+.pill-blocked{ color: var(--rust);  border-color: rgba(212,96,64,0.28);   background: rgba(212,96,64,0.08);  }
+.pill-complete{ color: var(--ok);   border-color: rgba(114,208,148,0.28); background: rgba(114,208,148,0.08);}
+
+/* ── Button primitives ──────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: var(--r-sm);
+  transition: opacity 120ms, transform 80ms;
+  border: none;
+  outline: none;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:not(:disabled):active { transform: scale(0.98); }
+
+.btn-primary {
+  background: var(--lime);
+  color: var(--ink);
+}
+.btn-primary:not(:disabled):hover { background: var(--lime-2); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid var(--line);
+}
+.btn-ghost:not(:disabled):hover { border-color: rgba(236,232,214,0.3); }
+
+.btn-danger {
+  background: transparent;
+  color: var(--rust);
+  border: 1px solid rgba(212,96,64,0.3);
+}
+.btn-danger:not(:disabled):hover { background: rgba(212,96,64,0.08); }
+
+/* ── Store (light theme) ────────────────────────────────────── */
+.store-paper {
+  background: radial-gradient(circle at 20% 0%, #fff8ef, #f3e6d0 44%, #e8d4b4);
+  color: #241c12;
+}
+
+/* ── Score ring ─────────────────────────────────────────────── */
+.score-ring-circle {
+  transition: stroke-dashoffset 900ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fade-in 320ms ease both; }
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.slide-in { animation: slide-in-right 280ms ease both; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50%       { opacity: 1;   transform: scale(1.15); }
+}
+.live-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spin { animation: spin 1s linear infinite; }
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--ink-3) 25%, var(--ink-2) 50%, var(--ink-3) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: var(--r-sm);
+}
+
+@keyframes stage-pop {
+  0%   { opacity: 0; transform: scale(0.9); }
+  60%  { transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.stage-pop { animation: stage-pop 300ms ease both; }
+
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.count-up { animation: count-up 400ms ease both; }
+
+/* ── Pipeline connector line ─────────────────────────────────── */
+.pipeline-node {
+  position: relative;
+}
+.pipeline-node::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -1px;
+  width: 1px;
+  height: 60%;
+  transform: translateY(-50%);
+  background: var(--line);
+}
+.pipeline-node:last-child::after { display: none; }
+
+/* ── Evidence card code block ────────────────────────────────── */
+.evidence-excerpt {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--mute);
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 80px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+}
+
+/* ── Audit timeline ──────────────────────────────────────────── */
+.audit-line::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 18px;
+  bottom: -18px;
+  width: 1px;
+  background: var(--line);
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(236,232,214,0.15); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(236,232,214,0.3); }
